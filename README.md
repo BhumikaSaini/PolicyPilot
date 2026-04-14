@@ -19,6 +19,10 @@ and get a cited, priority-weighted comparison table with an AI recommendation.
 
 ## Engineering Highlights
 
+### System Architecture
+
+![System Architecture](assets/images/system_architecture.png)
+
 ### Evaluation
 - **Ragas Core Metrics** — Faithfulness, Answer Relevancy, Context Precision, Context Recall.
 - **Synthetic Testset Generation** — Ragas `TestsetGenerator` creates eval dataset from policy documents (no manual labeling).
