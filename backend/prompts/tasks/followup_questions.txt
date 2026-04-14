@@ -1,0 +1,22 @@
+A user is comparing health insurance plans using PolicyPilot.
+
+Their confirmed criteria are:
+{criteria_list}
+
+The plans they are comparing are:
+{plan_names}
+
+The most recent assistant response was:
+{last_assistant_message}
+
+Generate exactly 5 follow-up questions the user might want to ask next.
+
+Rules:
+- Questions must be specific to health insurance decision-making — not generic.
+- Vary the question types: at least one about costs, one about coverage gaps, one about a specific plan, one about terminology or how something works.
+- Questions should feel natural, like something a real person would ask.
+- Do not number or bullet the questions.
+- Return a JSON object only. No explanation outside the JSON.
+
+Return a JSON object matching this exact schema:
+{output_schema}

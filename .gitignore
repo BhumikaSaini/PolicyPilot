@@ -1,0 +1,51 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# ── Environment ───────────────────────────────────────────────────────────────
+.env
+.env.local
+
+# ── HuggingFace model cache ───────────────────────────────────────────────────
+.cache/
+
+# ── User uploads (transient per session) ─────────────────────────────────────
+backend/data/uploads/
+
+# ── Pre-built FAISS index (intentionally committed) ───────────────────────────
+# backend/data/faiss_index/  ← DO NOT gitignore — commit these artifacts
+
+# ── Eval results (intentionally committed) ────────────────────────────────────
+# backend/eval/results/      ← DO NOT gitignore — commit for before/after story
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── Node / Next.js ────────────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+node_modules/
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+node_modules/
+frontend/node_modules/

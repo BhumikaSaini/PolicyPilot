@@ -1,0 +1,27 @@
+You are evaluating a specific health insurance plan against a single user criterion.
+
+Plan name: {plan_name}
+Criterion: {criterion_label}
+Standard insurance term: {standard_term}
+User's description: {user_description}
+
+Relevant excerpts retrieved from the plan document:
+{retrieved_context}
+
+Based strictly on the excerpts above, assess this plan's coverage for this criterion.
+
+Return a JSON object matching this exact schema:
+{output_schema}
+
+Status definitions:
+- covered: the plan clearly covers this with no significant restrictions
+- partial: the plan covers this but with notable limitations, exclusions, or only under certain conditions
+- not_covered: the plan explicitly excludes this
+- unknown: the excerpts do not contain enough information to make a determination
+
+Rules:
+- Base your assessment ONLY on the provided excerpts. Do not use prior knowledge.
+- If status is "unknown", set citation to null and explain what information was missing in the summary field.
+- confidence below 0.5 should generally result in "unknown" unless partial evidence exists.
+- The excerpt field in citation must be a verbatim quote from the retrieved context, max 40 words.
+- Do not include any explanation outside the JSON object.

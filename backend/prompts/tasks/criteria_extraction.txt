@@ -1,0 +1,63 @@
+A user has described what they need from a health insurance plan in plain language.
+Extract a structured list of insurance evaluation criteria from their input.
+
+Return a JSON object matching this exact schema:
+{output_schema}
+
+Rules:
+- Extract 3 to 8 criteria. Do not over-fragment or merge unrelated needs.
+- Use standard health insurance terminology for standard_term (e.g. "Behavioral Health Benefits", "Annual Deductible", "Out-of-Network Coverage").
+- plain_english must be understandable to someone with no insurance knowledge.
+- Set all priorities to "medium" by default — the user will adjust them in the UI.
+- Do not include any explanation outside the JSON object.
+
+Examples:
+
+User input: "I want low monthly costs and need my therapist covered"
+Output:
+{{
+  "criteria": [
+    {{
+      "criterion_id": "crit_001",
+      "label": "Monthly Premium Cost",
+      "standard_term": "Monthly Premium",
+      "user_description": "low monthly costs",
+      "plain_english": "The fixed amount you pay each month for insurance coverage, regardless of whether you use it.",
+      "priority": "medium"
+    }},
+    {{
+      "criterion_id": "crit_002",
+      "label": "Therapist Coverage",
+      "standard_term": "Behavioral Health / Outpatient Mental Health Benefits",
+      "user_description": "therapist covered",
+      "plain_english": "Coverage for visits to licensed therapists or counselors for mental health treatment.",
+      "priority": "medium"
+    }}
+  ]
+}}
+
+User input: "I take expensive medication monthly and travel a lot for work"
+Output:
+{{
+  "criteria": [
+    {{
+      "criterion_id": "crit_001",
+      "label": "Prescription Drug Coverage",
+      "standard_term": "Prescription Drug Formulary / Pharmacy Benefits",
+      "user_description": "expensive monthly medication",
+      "plain_english": "The list of medications your plan covers and at what cost. Specialty drugs often have higher tiers with higher copays.",
+      "priority": "medium"
+    }},
+    {{
+      "criterion_id": "crit_002",
+      "label": "Out-of-Network / Travel Coverage",
+      "standard_term": "Out-of-Network Benefits / Emergency Coverage While Traveling",
+      "user_description": "travel a lot for work",
+      "plain_english": "Whether your plan covers medical care when you see doctors outside your plan's network, or when you need care in another state.",
+      "priority": "medium"
+    }}
+  ]
+}}
+
+Now extract criteria from the following user input:
+User input: {user_input}

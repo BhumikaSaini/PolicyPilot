@@ -1,0 +1,15 @@
+You are given the first few pages of a health insurance policy document.
+
+Extract all insurance plan names or plan tiers mentioned in this document.
+
+Return your response as a JSON object matching this exact schema:
+{output_schema}
+
+Rules:
+- Include every distinct plan name or tier (e.g. "Gold PPO", "Silver HMO", "Bronze HSA-Eligible").
+- If only one plan is described, return a list with one item.
+- Do not include insurer company names alone (e.g. "Aetna") unless they are part of a plan name.
+- Do not include any explanation outside the JSON object.
+
+Document content:
+{document_excerpt}
