@@ -1,5 +1,7 @@
 # PolicyPilot
 
+> Check out a quick demo video [here](https://www.tiny.cc/policypilot-demo/)
+
 **RAG-powered health insurance policy comparator**
 
 Upload your insurance plan PDFs, describe what matters to you in plain English,
